@@ -3,8 +3,19 @@
 Dated accessibility evidence for public websites. Inspect axe-core findings, import your own reports, compare compatible captures and export JSON or CSV. [Open the tool](https://coolcode.ca/accessreceipt/).
 
 <!-- coolcode:guide -->
-Start with the latest published capture or import a standard axe-core JSON report. The summary counts individual flagged element locations and distinct rule types: one repeated component can produce many locations. The separate review count means human judgement is needed, not that those checks failed. Selecting an earlier capture opens **Changes** to show newly observed and no-longer-observed rule/element pairs. Comparisons require the same URL, final URL, axe version, browser, viewport, rule tags and settle time. A failed, missing or incomplete-resource page is unassessed. Raw axe imports without the full capture profile can be inspected but cannot establish changes. **Needs review** is separate from confirmed automated findings. There is no accessibility grade or conformance certificate. To expand the collection, edit the `pages` array in `web/config.json`, or run the GitHub workflow with comma-separated public URLs you are authorized to check. Imports stay in this tab; download a receipt to keep it.
+Try the Stream Atlas examples from November 23, 2026. The earlier check flagged text contrast at 34 locations and button names at 34 more. Compare the next check to see which findings disappeared. Needs review means a person still has to decide. Import an axe-core JSON report to inspect your own site privately in this tab.
 <!-- /coolcode:guide -->
+
+## Start with a real report
+
+The viewer reads saved checks. It does not run a new scan when you enter a web address. The default report shows the latest published check. Select a count to see its individual locations, or try a dated example.
+
+- [Text contrast](https://coolcode.ca/accessreceipt/?example=contrast) shows the repeated station numbers flagged by the automated check.
+- [Button names](https://coolcode.ca/accessreceipt/?example=buttons) shows why a visible label matters to someone using voice commands.
+- [Compare the two checks](https://coolcode.ca/accessreceipt/?example=changes) shows the 68 earlier rule and element pairs that were no longer observed.
+- [A human check](https://coolcode.ca/accessreceipt/?example=review) opens a Civic Lookup element that the checker could not judge.
+
+These examples use retained reports from November 23, 2026, at 08:34 and 09:07 UTC. They describe those page versions. A changed selector can also make a finding disappear. The reports omit screenshots and original HTML, so the cards give a location and a suggested check without claiming a measured colour ratio or an exact cause. Only public example names appear in share links. Filters and imported report contents stay in the tab.
 
 ## What it does
 
@@ -23,8 +34,8 @@ Edit [`web/config.json`](web/config.json):
 {
   "pages": [
     {"url": "https://coolcode.ca/", "label": "CoolCode catalogue"},
-    {"url": "https://liminalhacker.com/", "label": "Liminal Hacker"},
-    {"url": "https://nethush.com/", "label": "NetHush"}
+    {"url": "https://coolcode.ca/civiclookup/", "label": "Civic Lookup"},
+    {"url": "https://coolcode.ca/streamatlas/", "label": "Stream Atlas"}
   ],
   "viewport": {"width": 1280, "height": 900},
   "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],

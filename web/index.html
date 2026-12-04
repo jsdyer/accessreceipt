@@ -3,16 +3,29 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#193c3c">
-  <title>Website Accessibility Report Comparison · CoolCode</title><link rel="stylesheet" href="./style.css?v=first-report">
+  <title>Access Receipt · Explore website accessibility reports</title><link rel="stylesheet" href="./style.css?v=guided-reports">
 <meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/accessreceipt/">
+<meta property="og:title" content="Access Receipt · Explore website accessibility reports">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://coolcode.ca/accessreceipt/">
+<meta property="og:type" content="website">
 </head>
 <body data-tool="{{TOOL_ID}}">
 <a class="skip" href="#workspace">Skip to findings</a>
 <header class="topbar"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav aria-label="Page"><a href="#method">How to read a receipt</a><a href="{{SOURCE_URL}}">Source ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
-  <h1 id="title">Access <em>Receipt.</em></h1><p class="intro">See which page elements an automated accessibility check flagged. Choose a dated report or compare it with an earlier check.</p>
+  <h1 id="title">Access <em>Receipt.</em></h1><p class="intro">Could someone read the text or use a button by voice? Explore saved accessibility checks of selected websites. Each receipt shows what the automated checker found on that date and what still needs a person to check.</p>
+  <div id="examples">
+    <p><strong>Try a real example</strong> · November 23, 2026</p>
+    <div class="examples">
+      <a href="?example=contrast" data-example="contrast">See 34 text contrast warnings</a>
+      <a href="?example=buttons" data-example="buttons">Check 34 button names</a>
+      <a href="?example=changes" data-example="changes">What changed in the next check?</a>
+      <a href="?example=review" data-example="review">What needs a human check?</a>
+    </div>
+  </div>
   <p class="report-links"><span id="read-findings" hidden><a href="#results-title">See report details</a> · </span><a href="#import-report">Import your own report</a></p>
 </section>
 <p id="status" class="status" role="status" aria-live="polite">Loading published captures…</p>
@@ -20,26 +33,29 @@
 <div class="capture-controls"><div><label for="capture">Report date (UTC)</label><select id="capture"><option value="">No capture selected</option></select></div><div><label for="baseline">Compare with an earlier report</label><select id="baseline"><option value="">No comparison</option></select></div></div>
 <div id="empty" class="empty" hidden><h2>No published reports yet</h2><p>No published capture is available yet. Import an axe-core JSON report to inspect it immediately, or run the owner’s check to capture configured pages.</p><p>Future captures will let you compare the same page, engine and check profile.</p></div>
 <div id="loaded" hidden>
-  <div class="summary-grid" aria-label="Capture summary"><div><span id="checked">—</span><p>pages checked</p></div><div><span id="violations">—</span><p>flagged element locations</p></div><div><span id="review">—</span><p>locations needing review</p></div><div><span id="rules">—</span><p>rule types flagged</p></div></div>
+  <div class="summary-grid" aria-label="Capture summary"><div><span id="checked">—</span><p>pages checked</p></div><div><span id="violations">—</span><p>flagged element locations</p><button class="jump" data-jump="violations">See findings ↓</button></div><div><span id="review">—</span><p>locations needing review</p><button class="jump" data-jump="incomplete">See review list ↓</button></div><div><span id="rules">—</span><p>rule types flagged</p></div></div>
   <p id="summary-explanation" class="summary-explanation"></p><div class="exports"><button id="save-json" disabled>Save receipt ↓</button><button id="save-csv" disabled>Export findings CSV ↓</button></div>
   <div class="capture-line"><p id="capture-meta"></p><span class="pill">Automated evidence</span></div>
   <div class="workspace-grid">
     <aside class="scope"><h2>Checked pages</h2><div id="page-list"></div><details><summary>Check profile</summary><p id="profile"></p></details><p class="aside-note">A page that failed to load is unassessed. It is never counted as having passed.</p></aside>
     <div class="results">
       <div class="result-heading"><div><h2 id="results-title" tabindex="-1">What needs attention</h2></div><span id="result-count" class="pill"></span></div>
+      <p id="result-date"></p>
+      <div class="notice" id="lesson" hidden></div>
+      <p class="return"><a href="#examples">Try another example</a> · <a href="./" data-example="">Latest published report</a></p>
       <div class="tabs" role="group" aria-label="Finding category"><button class="selected" id="tab-violations" data-view="violations" aria-pressed="true">Findings</button><button id="tab-incomplete" data-view="incomplete" aria-pressed="false">Needs review</button><button id="tab-changes" data-view="changes" aria-pressed="false">Changes</button></div>
       <div class="filters"><div><label for="page-filter">Page</label><select id="page-filter"><option value="">All pages</option></select></div><div><label for="impact-filter">Impact</label><select id="impact-filter"><option value="">All impacts</option><option>critical</option><option>serious</option><option>moderate</option><option>minor</option><option>unknown</option></select></div><div><label for="search">Find a rule or element</label><input id="search" type="search" placeholder="Contrast, heading, button…"></div></div>
-      <div id="comparison-note" class="notice" hidden></div><div id="finding-list"></div><button id="show-more" class="more" hidden>Show more findings</button>
+      <p id="reading-tip"></p><div id="comparison-note" class="notice" hidden></div><div id="finding-list"></div><button id="show-more" class="more" hidden>Show more findings</button>
     </div>
   </div>
 </div>
 </section>
 <section id="import-report" class="toolbar" aria-labelledby="load-title">
-  <div><h2 id="load-title">Import your own report</h2><p>Open an axe-core JSON report or a saved receipt. Imported files stay in this tab.</p></div>
+  <div><h2 id="load-title">Import your own report</h2><p>Already checked your site? Open the JSON report from axe-core, the accessibility testing engine, or a saved receipt. Files stay in this tab. This viewer cannot scan a new address directly.</p></div>
   <div class="toolbar-actions"><label class="button primary" for="import-file">Import report <span aria-hidden="true">↑</span></label><input id="import-file" class="file-input" type="file" accept=".json,application/json"><a class="button" href="https://github.com/jsdyer/accessreceipt/actions/workflows/pages.yml">Run owner’s check ↗</a></div>
 </section>
 <section id="method" class="method"><p class="eyebrow">Read the receipt</p><h2>What an automated check covers</h2><p>Weekly and on-demand axe-core checks cover the rendered public pages listed in the report. Keyboard, screen-reader and human testing can reveal other barriers.</p><div class="method-grid"><article><span>01</span><h3>Same page, same check</h3><p>Changes compare the same requested and final URL, axe version, browser, viewport and rules. Missing pages, incomplete resource loads and incompatible profiles stay unassessed. A changed element selector may appear as one resolved and one introduced finding.</p></article><article><span>02</span><h3>Understand the categories</h3><p>Findings are automated rule failures. “Needs review” means axe could not decide. Best-practice tags are distinct from WCAG criteria. Neither zero findings nor a resolved item proves conformance.</p></article><article><span>03</span><h3>Keep the useful evidence</h3><p>Receipts contain rule names, impacts, WCAG tags and element selectors. Published captures omit raw HTML and check payloads. Selectors can contain public attribute values. Imports stay in memory until you close or reload this page; use Save receipt to keep them.</p></article></div><div class="source-links"><a href="https://github.com/jsdyer/accessreceipt#add-or-change-pages">Add pages to the collection ↗</a><a href="https://github.com/dequelabs/axe-core/blob/develop/doc/API.md">axe-core documentation ↗</a><a href="https://www.w3.org/WAI/test-evaluate/">W3C evaluation guidance ↗</a></div></section>
 </main>
 <footer><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><p>Evidence you can inspect. History you can keep.</p>{{ISSUE_LINK}}</footer>
-<script type="module" src="./app.mjs?v=first-report"></script>{{VISIT_COUNTER}}
+<script type="module" src="./app.mjs?v=guided-reports"></script>{{VISIT_COUNTER}}
 </body></html>

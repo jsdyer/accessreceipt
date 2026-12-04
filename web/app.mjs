@@ -1,6 +1,8 @@
+import {archive, earlier, later, examples, nextStep} from './examples.mjs';
 import {parseReceipt, normalizeReceipt, findings, compareReceipts, receiptSummary, findingsCSV, MAX_IMPORT_BYTES} from './model.mjs?v=counts-3';
 const $ = id => document.getElementById(id);
 const store = new Map();
+let latestId = "", example = "";
 let current = null, baseline = null, view = 'violations', visible = 60, selection = 0, currentId = '', baselineId = '';
 const date = value => new Intl.DateTimeFormat('en-CA', {dateStyle:'medium', timeStyle:'short', timeZone:'UTC'}).format(new Date(value)) + ' UTC';
 const el = (tag, content = '', className = '') => { const node = document.createElement(tag); node.textContent = content; if (className) node.className = className; return node; };
@@ -38,7 +40,7 @@ async function load(id) {
   }
   return entry.receipt;
 }
-async function selectCapture(nextView) {
+async function selectCapture(nextView, exampleKey = "") {
   const token = ++selection;
   try {
     const next = await load($('capture').value);
@@ -48,12 +50,24 @@ async function selectCapture(nextView) {
     current = next; baseline = previous; visible = 60;
     currentId = $('capture').value; baselineId = $('baseline').value;
     if (nextView === 'changes' && baseline) view='changes';
-    else if (current && (changed || view === 'changes' || nextView === 'default')) {
+    else if (current && (changed || view === 'changes' || nextView === 'default' || nextView === 'latest')) {
       const summary=receiptSummary(current);
       view=summary.violations === 0 && summary.review > 0 ? 'incomplete' : 'violations';
     }
+    if (changed || exampleKey || nextView === 'latest') resetFilters();
+    example = exampleKey;
+    if (example) {
+      const item = examples[example];
+      view = item.view;
+      $('search').value = item.rule;
+    }
     render();
-    if (current) status(store.get(currentId)?.imported ? 'Imported report. Its contents stay in this tab.' : 'Published axe-core check. Use the report date to inspect another capture.');
+    if (current) {
+      const source = currentId === latestId ? 'Latest published report' : 'Earlier published report';
+      const names = current.pages.slice(0,3).map(page => page.label).join(', ');
+      status(store.get(currentId)?.imported ? 'Imported report. Its contents stay in this tab.' :
+        source + ' · ' + names + (current.pages.length > 3 ? ' and more' : ''));
+    }
   } catch (error) {
     if (token !== selection) return;
     if (currentId) { $('capture').value = currentId; baselineOptions(); $('baseline').value = baselineId; }
@@ -85,12 +99,17 @@ function render() {
   $('save-json').disabled = !current; $('save-csv').disabled = !current;
   if (!current) return;
   const total = receiptSummary(current);
+  for (const button of document.querySelectorAll('[data-jump]')) {
+    button.disabled = !(button.dataset.jump === 'violations' ? total.violations : total.review);
+  }
   $('checked').textContent = `${total.checked}/${total.pages}`; $('violations').textContent = total.violations;
   $('review').textContent = total.review; $('rules').textContent = total.rules;
   const affected = current.pages.filter(page => page.status === 'success' && page.violations.length);
-  $('summary-explanation').textContent = `${total.violations} flagged element locations across ${total.rules} rule ${total.rules === 1 ? 'type' : 'types'}. One repeated component can produce many locations.${affected.length === 1 ? ` All flagged locations are on ${affected[0].label}.` : ''} The ${total.review} locations needing review require human judgement; they are not confirmed failures.`;
+  $('summary-explanation').textContent = `${total.violations} flagged element location${total.violations === 1 ? '' : 's'} across ${total.rules} rule ${total.rules === 1 ? 'type' : 'types'}. One repeated component can produce many locations.${affected.length === 1 ? ` All flagged locations are on ${affected[0].label}.` : ''} Items marked “Needs review” require a human check. They are not confirmed failures. These counts cover the whole report.`;
   $('capture-meta').textContent = `Captured ${date(current.capturedAt)} · axe-core ${current.engine.version}`;
-  renderScope(); renderFindings();
+  renderScope();
+  if (example) $('page-filter').value = examples[example].page;
+  renderFindings();
 }
 function getRows() {
   if (!current) return [];
@@ -108,7 +127,10 @@ function rowCard(row) {
   const top = el('div', '', 'finding-top'); top.append(el('h3', row.help || row.rule), el('span', row.impact, `impact ${row.impact}`)); card.append(top);
   card.append(el('p', `${row.label} · ${row.rule}`, 'location'));
   const selector = row.target.length ? row.target.map(part => Array.isArray(part) ? part.join(' → ') : part).join(' → ') : 'No element target supplied in this report.';
-  card.append(el('code', selector));
+  card.append(el('p', 'Location in the page code', 'location'), el('code', selector));
+  const pageLink = el('a', 'Open the page as it is today ↗', 'location-link');
+  pageLink.href = row.page; pageLink.target = '_blank'; pageLink.rel = 'noopener noreferrer';
+  card.append(el('p', nextStep(row), 'action'), pageLink);
   if (row.description) card.append(el('p', row.description, 'description'));
   const foot = el('div', '', 'finding-footer'), tags = el('div', '', 'tags');
   const relevant = row.tags.filter(tag => /^(wcag|best-practice|section508|EN-)/i.test(tag));
@@ -121,13 +143,32 @@ function renderFindings() {
   if (!current) return;
   for (const button of document.querySelectorAll('[data-view]')) { const active = button.dataset.view === view; button.classList.toggle('selected', active); button.setAttribute('aria-pressed', String(active)); }
   $('results-title').textContent = {violations:'What needs attention', incomplete:'A human should check', changes:'What changed between checks'}[view];
+  $('result-date').textContent = view === 'changes' && baseline
+    ? date(baseline.capturedAt) + ' → ' + date(current.capturedAt)
+    : date(current.capturedAt);
+  $('lesson').hidden = !example;
+  $('lesson').textContent = example ? examples[example].lesson : '';
+  for (const link of document.querySelectorAll('#examples [data-example]')) {
+    if (link.dataset.example === example) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+  $('reading-tip').textContent = view === 'incomplete'
+    ? 'The checker could not decide. The impact label describes the potential barrier. A person still needs to inspect it.'
+    : view === 'changes'
+    ? 'Changes track automated findings at the same location on comparable pages. The totals below cover all comparable pages. The list follows your filters.'
+    : 'Each card is one automated finding at one location. The code identifies the element in the saved page version. The live page may have changed.';
   const note = $('comparison-note'); note.hidden = view !== 'changes';
   if (view === 'changes') {
     const comparison = compareReceipts(current, baseline);
-    note.textContent = comparison.reason || `${comparison.comparablePages.length} comparable pages · ${comparison.introduced.length} introduced · ${comparison.resolved.length} no longer observed · ${comparison.unchanged.length} still observed · ${comparison.review.length} now need review. ${comparison.unassessed.length ? `${comparison.unassessed.length} changed, missing, failed or incomplete-coverage pages are unassessed. ` : ''}“No longer observed” means the earlier rule/selector pair was not found again, not that the page is accessible.`;
+    note.textContent = comparison.reason || `${comparison.comparablePages.length} comparable pages · ${comparison.introduced.length} introduced · ${comparison.resolved.length} no longer observed · ${comparison.unchanged.length} still observed · ${comparison.review.length} now need review. ${comparison.unassessed.length ? `${comparison.unassessed.length} changed, missing, failed or incomplete-coverage pages are unassessed. ` : ''}“No longer observed” means the checker did not flag the same rule at the same location again. Other barriers may remain.`;
+    if (!baseline) {
+      const choose = el('button', 'Choose an earlier report');
+      choose.addEventListener('click', () => $('baseline').focus());
+      note.append(' ', choose);
+    }
   }
   const rows = getRows();
-  $('result-count').textContent = `${rows.length} locations`;
+  $('result-count').textContent = `${rows.length} ${rows.length === 1 ? "location" : "locations"}`;
   $('finding-list').replaceChildren(...rows.slice(0, visible).map(rowCard));
   if (!rows.length) {
     const message = view === 'changes' ? 'No changes to show for this selection. Check the comparison explanation above.' : view === 'incomplete' ? 'No manual-review locations in this selection. Human testing is still needed to find barriers automated checks cannot detect.' : 'No automated findings in this selection. This is not a claim of accessibility conformance.';
@@ -136,12 +177,54 @@ function renderFindings() {
   $('show-more').hidden = rows.length <= visible;
   $('show-more').textContent = `Show more findings (${rows.length - visible} remaining)`;
 }
-$('capture').addEventListener('change', () => { baselineOptions(); selectCapture(); });
+function resetFilters() {
+  for (const id of ['page-filter','impact-filter','search']) $(id).value = '';
+}
+function leaveExample(clear = true) {
+  if (!example) return;
+  example = '';
+  const url = new URL(location.href);
+  url.searchParams.delete('example');
+  history.replaceState(null, '', url);
+  if (clear) resetFilters();
+}
+function revealResults() {
+  $('results-title').focus({preventScroll:true});
+  $('results-title').scrollIntoView();
+}
+async function openExample(key, focus = true) {
+  if (!latestId) return;
+  const item = Object.hasOwn(examples,key) ? examples[key] : null;
+  if (item) for (const entry of archive) if (!store.has(entry.path)) store.set(entry.path,entry);
+  const compare = item?.view === 'changes';
+  captureOptions(item ? (compare ? later : earlier) : latestId);
+  $('baseline').value = compare ? earlier : '';
+  await selectCapture(compare ? 'changes' : 'latest', item ? key : '');
+  if (focus && current && example === key) revealResults();
+}
+for (const link of document.querySelectorAll('[data-example]')) link.addEventListener('click', event => {
+  if (!latestId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState(null,'',link.href);
+  openExample(link.dataset.example);
+});
+window.addEventListener('popstate', () => {
+  const key = new URLSearchParams(location.search).get('example') || '';
+  if (key !== example) openExample(key, Boolean(key));
+});
+for (const button of document.querySelectorAll('[data-jump]')) button.addEventListener('click', () => {
+  leaveExample(); resetFilters(); view = button.dataset.jump; visible = 60; renderFindings(); revealResults();
+});
+$('capture').addEventListener('change', () => { leaveExample(); baselineOptions(); selectCapture(); });
 $('baseline').addEventListener('change', () => {
+  leaveExample();
   selectCapture($('baseline').value ? 'changes' : 'default');
 });
-for (const id of ['page-filter','impact-filter','search']) $(id).addEventListener(id === 'search' ? 'input' : 'change', () => { visible = 60; renderFindings(); });
-for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => { view = button.dataset.view; visible = 60; renderFindings(); });
+for (const id of ['page-filter','impact-filter','search']) $(id).addEventListener(id === 'search' ? 'input' : 'change', () => {
+  leaveExample(false);
+  visible = 60; renderFindings();
+});
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => { leaveExample(); view = button.dataset.view; visible = 60; renderFindings(); });
 $('show-more').addEventListener('click', () => { visible += 60; renderFindings(); });
 $('save-json').addEventListener('click', () => { if (current) download(JSON.stringify(current,null,2), `access-receipt-${current.capturedAt.slice(0,10)}.json`, 'application/json'); });
 $('save-csv').addEventListener('click', () => download(findingsCSV(getRows()), `access-receipt-${view}.csv`, 'text/csv;charset=utf-8'));
@@ -152,7 +235,7 @@ $('import-file').addEventListener('change', async event => {
     const receipt = parseReceipt(await file.text());
     const id = `import-${Date.now()}-${store.size}`;
     store.set(id, {capturedAt:receipt.capturedAt, receipt, imported:true});
-    captureOptions(id); await selectCapture();
+    leaveExample(); captureOptions(id); $('baseline').value = ''; await selectCapture(); revealResults();
   } catch (error) { status(`${error.message} Your previous capture is unchanged.`, true); }
   finally { event.target.value = ''; }
 });
@@ -163,7 +246,12 @@ async function init() {
     const index = await response.json();
     if (!Array.isArray(index.captures)) throw new Error('The capture index could not be read. Import remains available.');
     for (const item of index.captures.slice(0,500)) if (/^captures\/[a-zA-Z0-9T._-]+\.json$/.test(item.path) && Number.isFinite(Date.parse(item.capturedAt))) store.set(item.path,item);
-    if (store.size) { captureOptions(); await selectCapture(); }
+    if (store.size) {
+      captureOptions();
+      latestId = $('capture').value;
+      const key = new URLSearchParams(location.search).get('example') || '';
+      await openExample(key, Boolean(key));
+    }
     else { render(); status('No published capture yet. Import a report to start, or run the owner’s check.'); }
   } catch (error) { render(); status(error.message, true); }
 }

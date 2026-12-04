@@ -21,7 +21,7 @@ const server=http.createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
 await fs.mkdir('browser-checks',{recursive:true});
-const browser=await chromium.launch();
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
   for (const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]) {
     const page=await browser.newPage({viewport:{width,height}});
@@ -39,6 +39,20 @@ try {
     assert.ok((await page.locator('#violations').boundingBox()).y < height);
     assert.match(await page.locator('#summary-explanation').textContent(), /2 flagged element locations across 2 rule types/);
     assert.match(await page.locator('#summary-explanation').textContent(), /not confirmed failures/);
+    await page.locator('[data-jump="incomplete"]').click();
+    assert.equal(await page.locator('#result-count').textContent(),'1 location');
+    for (const [key,count] of [['contrast',34],['buttons',34],['review',1],['changes',68]]) {
+      await page.locator('[data-example="'+key+'"]').click();
+      await page.locator('[data-example="'+key+'"][aria-current]').waitFor();
+      assert.equal(await page.locator('#result-count').textContent(),count+' location'+(count===1?'':'s'));
+      assert.ok(await page.locator('#lesson').isVisible());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await page.reload();
+    await page.locator('#lesson').waitFor();
+    assert.match(await page.locator('#comparison-note').textContent(), /68 no longer observed/);
+    await page.locator('[data-example=""]').click();
+    await page.waitForFunction(()=>document.getElementById('violations').textContent==='2');
     await page.locator('#baseline').selectOption('captures/previous.json');
     await page.waitForFunction(()=>document.getElementById('tab-changes').getAttribute('aria-pressed')==='true');
     await page.getByText('Introduced',{exact:true}).waitFor();

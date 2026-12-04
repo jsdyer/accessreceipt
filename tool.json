@@ -1,13 +1,15 @@
 {
   "id": "accessreceipt",
   "title": "Access Receipt",
-  "description": "Inspect dated accessibility findings, compare changes and keep the evidence.",
+  "description": "Explore real website accessibility checks. See why text or buttons were flagged, what needs a human check and what changed between reports.",
   "category": "security",
   "tags": [
     "accessibility",
     "axe-core",
     "evidence",
-    "websites"
+    "websites",
+    "WCAG",
+    "colour contrast"
   ],
   "icon": "scan-search",
   "url": "/accessreceipt/",
@@ -16,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Weekly axe-core checks of configured public pages, with local import of your own axe reports.",
+    "detail": "Weekly axe-core checks cover selected public pages, including the CoolCode catalogue. You can also inspect your own report locally.",
     "cadence": "Weekly"
   }
 }
