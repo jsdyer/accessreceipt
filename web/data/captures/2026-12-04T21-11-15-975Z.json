@@ -1,0 +1,2818 @@
+{
+  "format": "coolcode-accessreceipt-v1",
+  "capturedAt": "2026-12-04T21:11:15.975Z",
+  "engine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "profile": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "tags": [
+      "best-practice",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "wcag2a",
+      "wcag2aa"
+    ],
+    "scope": "document",
+    "settleMilliseconds": 1500,
+    "browser": "Chromium 159.0.8154.6",
+    "policy": "public-read-v1",
+    "requestLimit": 600
+  },
+  "importedRaw": false,
+  "pages": [
+    {
+      "requestedURL": "https://coolcode.ca/",
+      "finalURL": "https://coolcode.ca/",
+      "label": "CoolCode catalogue",
+      "status": "success",
+      "scannedAt": "2026-12-04T21:11:19.882Z",
+      "error": "",
+      "network": {
+        "requests": 16,
+        "blocked": 5,
+        "failed": 5
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "description": "Ensure ARIA attributes are not prohibited for an element's role",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "pre"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#theme"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".byline"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".last-update"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".last-update > time[datetime=\"2026-12-04\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#hero-title"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "em"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".intro"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "p[data-coolcode-commitments=\"\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"about/#our-commitments\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "label[for=\"hero-search\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#hero-search"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[type=\"submit\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"visual-data-tools/\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".start-examples > a:nth-child(2)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".start-examples > a[href=\"/businessbench/records/7225/\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".start-examples > a:nth-child(4)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".start-examples > a:nth-child(5)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".topic-disclosure > summary"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tty-top > span:nth-child(1)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tty-top > span:nth-child(2)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".login"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".glass > div:nth-child(3)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "div:nth-child(3) > b"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".glass > div:nth-child(4)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".glass > div:nth-child(5)"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".indent"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".result"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".chin > span"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "figcaption"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#homelab-heading"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".code-link[href$=\"#workbench\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".code-link[href$=\"#workbench\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[data-featured-tool=\"nightfinder\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[data-featured-tool=\"eventradar\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[data-featured-tool=\"dnslens\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[data-featured-tool=\"atip\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rack-recipes/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"archive-shelf/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"drivecohort/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rackexpiry/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"apiarchaeology/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"queryplan/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"packagepulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rfctrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"translationdesk/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"diagrambench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"composediff/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"mimecabinet/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"manualshelf/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"distropilot/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"openseed/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"measurebench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sessionharbour/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"selfhostfinder/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tool-entry > a[href$=\"dnslens/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ipsnapshot/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"certtrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"domain-biography/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"renewalboard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"routearchaeologist/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rpkiguard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"outagescope/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"broadbandatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"telecompulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"onionpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"blockedorgone/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"packet-detour/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"protocol-cabinet/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"prefixdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"signalwalk/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lastmilepercentile/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"spectrum-explorer/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"asn-canada/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rangeledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"grid-dark/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gc-subdomain-watch/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ix-ledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"boomerang-meter/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"colocheck/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"hosted-where/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"maplehosting/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ispreportcard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"anycastcompass/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"radarscope/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"statusledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"atlas-canada/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"edge-map/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"backbonecompare/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fedifootprint/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"trackerxray/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"headerautopsy/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"mailpath/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"packetpocket/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dependencyxray/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"exploitgraveyard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"patchsignal/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fraudpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"registrarwatch/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"scamtrace/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"abusepulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"phishintel/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"govtrackercensus/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"maplephish/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"shieldcheck/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"scanreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"govgrade/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pwncheck-kanon/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"malwarelineage/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"accessreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"takedown-watcher/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"abuse-kit/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"torrentlens/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"noticeguide/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"browserreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tool-entry > a[href$=\"atip/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"governmentmemory/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"briefings/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"evidencelab/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"atippopularity/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"atipmetrics/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ministersays/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"wrongdoings/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"algorithmwatch/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"datasetexplorer/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"opendatagraveyard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"canadaanalytics/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"salmonlines/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"datasetdiff/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"crossingrecord/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"parkvisits/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"auroratrace/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"masspeaks/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"committeereceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"paperchequetrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sameflight/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"census-lens/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ccts-ledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pipeda-findings/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gridreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"atipdecisions/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"oicdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lawdelta/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"govdatagaps/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"researchledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"civiclookup/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"civicrevision/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"processinghistory/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gamblingregulatorwatch/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"offshorerecords/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"maplelabel/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"slowweb/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"disclosureatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"trademarktrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"drawledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"collisionledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"presencedays/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"occurrenceatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gridpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"oceanobservatory/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tradelicence/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"municipalballot/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"consultationwatch/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ballothistory/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"billclock/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"namewaves/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"respiratoryseasons/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"vacancywindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"eidesk/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"memberledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"radonregions/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"backgrounddose/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"voterecord/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pipepulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"enforcementledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dutycheck/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"waterrights/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"prairiegrain/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"corporateghosts/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lobbytrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"charityflows/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tariffxray/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gearautopsy/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"recallradar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"patentattic/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"spillledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bridgeledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dispatchledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"cloud-ledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"contractpatterns/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"donationradar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sanctionsledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lmiatrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"granttrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"hansardlines/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"researchgrants/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"expensereceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sunshineledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bidwindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"registrationcheck/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fineprintledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"trailglass/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"weatherarchive/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"spectrumatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"shipwrecks/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"forgottenplaces/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"namesforget/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bcplacenames/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"hiddenwater/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"halifaxtimelens/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"langleychanges/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"langleytrades/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"highwayframe/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"violationsheet/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"strangeskies/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lightkeeper/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"stormtracks/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"clamground/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ferrycountss/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"welllayers/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"campcalendar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"snowcourses/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"coalbelow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"iceweeks/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ferryrecord/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"schoolhouseledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"libraryworkbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"shopfrontdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"transferwindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"seabusclock/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"streetworkdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"routemirror/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"postmarkplaces/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lakeprofiles/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"forecastreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fossilneighbours/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"airpair/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"plumediary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"quakeecho/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"donairafterdark/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lastrefill/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"federal-property-atlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"toxic-ground/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"surplus-crown/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"transitreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tidereceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"borderpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"mushroomcalendar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dawnchorus/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"museumdrawer/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"hotspotledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"marinenames/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"roadpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"riverpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dockdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"buoybench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"chargegaps/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"magneticnorth/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"restroomreach/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"holidayclock/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"translink/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"contaminatedplaces/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"parkready/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"clamcounter/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"portwindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tripbrief/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"halifaxnext/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"inspectiontrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"weatherwindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"carecompass/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"harbournow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"wikitrails/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"addresschronicle/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"mainstreetcensus/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"firefootprints/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"schoolcompass/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"carehomeatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"waitatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"waternotice/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rentaldesk/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"plantatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"recreationatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"publicartatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"railcrossings/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"museumatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"terminalpulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pollutantledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"saraatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"canopycensus/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bikecounts/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"cratershelf/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"streetnamesakes/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"beachsheet/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"depotfinder/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"foodaccessatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pickupday/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"buildingreport/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lockprofile/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sightlines/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"torontofireplates/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"herringshore/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"trawldeck/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"winterroadcalendar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tool-entry > a[href$=\"nightfinder/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"satpasses/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"skyarchive/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"nasa/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"photolab/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"otherworldnames/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"sunledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"planetpapers/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"flybyfiles/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"chirproom/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tide-and-dark/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"launchledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"platesolvelab/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"orbitalcensus/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"flightweather/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fireballledger/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"skygeometry/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"planehere/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"dincompare/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"rebateroutes/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"burstboard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bankrates/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"priceatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"insolvencyatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"marketshadows/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"pantryprices/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"metermath/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"inflation-basket/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"housing-pulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"releasereceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"scorecard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"exportneighbours/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"metroeconomy/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"filingdelta/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fxreceipt/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"labelcompare/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tariffbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"basketmath/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"renewalbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"recipemath/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"parcelbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fuelwindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"wagewindow/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"budgetmirror/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"movebench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"carbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"heatbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"canadaboard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"benefitcalendar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"plancost/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"salestax/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"domainalmanac/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"businessbench/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"importtrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tuitiontrail/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"subscriptionaudit/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"splittab/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"tfsaroom/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"domainsales/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"programshelf/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"fsaprofile/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"paygrid/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".tool-entry > a[href$=\"eventradar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"atlanticdial/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"screenradar/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"mediaechoes/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ghostlinks/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"lostcode/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"unreleased/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"aircheckdiary/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"cancon-atlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"freenet-echo/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"gc-domain-graveyard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"arttimeline/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"headlinevault/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"oldnews-oddities/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"streamatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"bookgraveyard/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"formatshift/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"ephemeraatlas/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"commonslens/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"wordweave/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"podcastroute/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"feedharbour/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"missionmedia/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"channelqueue/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"screenplaces/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"canadapulse/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "a[href$=\"signalrelics/\"] > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#theme"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                [
+                  "cc-discovery",
+                  ".close"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 46,
+      "inapplicableRules": 45
+    },
+    {
+      "requestedURL": "https://coolcode.ca/civiclookup/",
+      "finalURL": "https://coolcode.ca/civiclookup/",
+      "label": "Civic Lookup",
+      "status": "success",
+      "scannedAt": "2026-12-04T21:11:26.873Z",
+      "error": "",
+      "network": {
+        "requests": 20,
+        "blocked": 1,
+        "failed": 1
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".aside-note > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "cc-discovery",
+                  ".close"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 43,
+      "inapplicableRules": 48
+    },
+    {
+      "requestedURL": "https://coolcode.ca/streamatlas/",
+      "finalURL": "https://coolcode.ca/streamatlas/",
+      "label": "Stream Atlas",
+      "status": "success",
+      "scannedAt": "2026-12-04T21:11:30.317Z",
+      "error": "",
+      "network": {
+        "requests": 16,
+        "blocked": 1,
+        "failed": 1
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "tags": [
+            "cat.keyboard",
+            "best-practice",
+            "RGAAv4",
+            "RGAA-9.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".skip"
+              ],
+              "impact": "moderate"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#quick-listen > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Music Pacific\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Music Atlantic\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Groove Salad\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#picks > .play[data-name=\"Retro-Ko Radio\"][type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Radio 1 Vancouver\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(2) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(3) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(4) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"La Bonita X101\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(10) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Surge 105\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(13) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(14) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"A MISSISSIPPI BLUES\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"100% ACID JAZZ\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SENSUAL LOUNGE RADIO\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SMOOTH JAZZ DELUXE\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Radio Buena Vida\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Hot Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Jazz Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Alternative Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[aria-label=\"Play Retro-Ko Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"NHK WORLD RADIO\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SOUND UP STATION NFRS\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SomaFM Groove Salad (128k MP3)\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(33) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"KEXP\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "cc-discovery",
+                  ".close"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 43,
+      "inapplicableRules": 48
+    }
+  ]
+}
