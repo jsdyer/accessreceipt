@@ -1,0 +1,631 @@
+{
+  "format": "coolcode-accessreceipt-v1",
+  "capturedAt": "2026-12-08T09:41:58.303Z",
+  "engine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "profile": {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "tags": [
+      "best-practice",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "wcag2a",
+      "wcag2aa"
+    ],
+    "scope": "document",
+    "settleMilliseconds": 1500,
+    "browser": "Chromium 159.0.8154.6",
+    "policy": "public-read-v1",
+    "requestLimit": 600
+  },
+  "importedRaw": false,
+  "pages": [
+    {
+      "requestedURL": "https://coolcode.ca/",
+      "finalURL": "https://coolcode.ca/",
+      "label": "CoolCode catalogue",
+      "status": "success",
+      "scannedAt": "2026-12-08T09:41:58.515Z",
+      "error": "",
+      "network": {
+        "requests": 79,
+        "blocked": 1,
+        "failed": 1
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "button[data-display=\"\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"crates\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"hats\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#counter"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258",
+            "EN-301-549v4",
+            "EN-9.2.5.8"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".factbar-source"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".factbar-card"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#sf-hint > summary"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#sf-story > summary"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                ".dir-card:nth-child(2) > .update-line > a"
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".factbar-home > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#sf-year"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"\"] > .sf-sign"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"\"] > .sf-number"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"crates\"] > .sf-sign"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"crates\"] > .sf-number"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"hats\"] > .sf-sign"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-display=\"hats\"] > .sf-number"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#counter"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".factbar-hide"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#previous-visual"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#next-visual"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#sf-prev"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#sf-next"
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 53,
+      "inapplicableRules": 38
+    },
+    {
+      "requestedURL": "https://coolcode.ca/civiclookup/",
+      "finalURL": "https://coolcode.ca/civiclookup/",
+      "label": "Civic Lookup",
+      "status": "success",
+      "scannedAt": "2026-12-08T09:42:02.299Z",
+      "error": "",
+      "network": {
+        "requests": 23,
+        "blocked": 1,
+        "failed": 1
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".aside-note > span[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "cc-discovery",
+                  ".close"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 46,
+      "inapplicableRules": 45
+    },
+    {
+      "requestedURL": "https://coolcode.ca/streamatlas/",
+      "finalURL": "https://coolcode.ca/streamatlas/",
+      "label": "Stream Atlas",
+      "status": "success",
+      "scannedAt": "2026-12-08T09:42:04.975Z",
+      "error": "",
+      "network": {
+        "requests": 20,
+        "blocked": 1,
+        "failed": 1
+      },
+      "coverage": {
+        "status": "complete",
+        "budgetExhausted": false,
+        "criticalFailures": 0,
+        "pendingCritical": 0
+      },
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "description": "Ensure all page content is contained by landmarks",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "tags": [
+            "cat.keyboard",
+            "best-practice",
+            "RGAAv4",
+            "RGAA-9.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".skip"
+              ],
+              "impact": "moderate"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258",
+            "EN-301-549v4",
+            "EN-9.2.5.8"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "cc-notice",
+                  ".updated"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#quick-listen > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Music Pacific\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Music Atlantic\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Groove Salad\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "#picks > .play[data-name=\"Retro-Ko Radio\"][type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"CBC Radio 1 Vancouver\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(2) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(3) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(4) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"La Bonita X101\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(10) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Surge 105\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(13) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(14) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"A MISSISSIPPI BLUES\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"100% ACID JAZZ\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SENSUAL LOUNGE RADIO\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SMOOTH JAZZ DELUXE\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Radio Buena Vida\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Hot Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Jazz Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"Alternative Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[aria-label=\"Play Retro-Ko Radio\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"NHK WORLD RADIO\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SOUND UP STATION NFRS\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"SomaFM Groove Salad (128k MP3)\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "article:nth-child(33) > .station-foot > .play[type=\"button\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            },
+            {
+              "target": [
+                "button[data-name=\"KEXP\"] > .symbol[aria-hidden=\"true\"]"
+              ],
+              "impact": "serious"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "cc-discovery",
+                  ".close"
+                ]
+              ],
+              "impact": "serious"
+            }
+          ]
+        }
+      ],
+      "passedRules": 46,
+      "inapplicableRules": 45
+    }
+  ]
+}

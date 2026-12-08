@@ -2,6 +2,12 @@
   "format": "coolcode-accessreceipt-index-v1",
   "captures": [
     {
+      "path": "captures/2026-12-08T09-41-58-303Z.json",
+      "capturedAt": "2026-12-08T09:41:58.303Z",
+      "pages": 3,
+      "checked": 3
+    },
+    {
       "path": "captures/2026-12-04T21-11-15-975Z.json",
       "capturedAt": "2026-12-04T21:11:15.975Z",
       "pages": 3,
