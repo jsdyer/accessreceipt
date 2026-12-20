@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FORMAT,normalizeReceipt,parseReceipt,compareReceipts,findings,findingsCSV,safeURL,receiptSummary} from '../web/model.mjs';
+import {FORMAT,normalizeReceipt,parseReceipt,compareReceipts,findings,findingsCSV,safeURL,receiptSummary,ruleCounts} from '../web/model.mjs';
 import {receipt,rule} from './fixtures.mjs';
 
 test('only compatible successful scopes establish introduced and resolved findings', () => {
@@ -67,4 +67,14 @@ test('degraded or unknown read-resource coverage never produces false resolution
     const after=receipt({pages:[{...before.pages[0],violations:[],network:{requests:5,blocked:0,failed:1},coverage}]});
     const diff=compareReceipts(after,before);assert.equal(diff.resolved.length,0);assert.equal(diff.comparablePages.length,0);assert.equal(diff.unassessed.length,1);assert.ok(diff.reason);
   }
+});
+
+test('receipt breakdown counts distinct matching locations by exact rule', () => {
+  const sample = receipt({violations:[rule('label','#a'),rule('label','#a'),rule('button-label','#a'),
+    rule('button-label','#b'),rule('__proto__','#c')]});
+  const rows = findings(sample);
+  assert.deepEqual(ruleCounts(rows)[0], ['button-label', 2]);
+  assert.equal(new Map(ruleCounts(rows)).get('label'), 1);
+  assert.equal(new Map(ruleCounts(rows)).get('__proto__'), 1);
+  assert.deepEqual(ruleCounts([]), []);
 });

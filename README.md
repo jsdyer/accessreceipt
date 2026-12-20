@@ -8,7 +8,7 @@ Try the Stream Atlas examples from November 23, 2026. The earlier check flagged 
 
 ## Start with a real report
 
-The viewer reads saved checks. It does not run a new scan when you enter a web address. The default report shows the latest published check. Select a count to see its individual locations, or try a dated example.
+The viewer reads saved checks. It does not run a new scan when you enter a web address. The default report shows the latest published check. Choose **Compare previous** to pair it with the most recent earlier report in the menu, or select a specific earlier date. The viewer still checks compatibility. Use **See findings** or **See review list** to inspect the selected report, or try a dated example. Under Locations by rule, the bars compare counts after page, impact and text filtering. Select a bar to limit the cards and CSV to that exact rule. Select it again to restore other matches, or choose Clear filters to see the full category. JSON always includes the entire selected receipt.
 
 - [Text contrast](https://coolcode.ca/accessreceipt/?example=contrast) shows the repeated station numbers flagged by the automated check.
 - [Button names](https://coolcode.ca/accessreceipt/?example=buttons) shows why a visible label matters to someone using voice commands.

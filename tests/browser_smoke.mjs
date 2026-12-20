@@ -53,6 +53,11 @@ try {
     assert.match(await page.locator('#comparison-note').textContent(), /68 no longer observed/);
     await page.locator('[data-example=""]').click();
     await page.waitForFunction(()=>document.getElementById('violations').textContent==='2');
+    await page.locator('#compare-previous').click();
+    await page.waitForFunction(()=>document.getElementById('tab-changes').getAttribute('aria-pressed')==='true');
+    assert.equal(await page.locator('#baseline').inputValue(),'captures/previous.json');
+    await page.locator('#baseline').selectOption('');
+    await page.waitForFunction(()=>document.getElementById('tab-violations').getAttribute('aria-pressed')==='true');
     await page.locator('#baseline').selectOption('captures/previous.json');
     await page.waitForFunction(()=>document.getElementById('tab-changes').getAttribute('aria-pressed')==='true');
     await page.getByText('Introduced',{exact:true}).waitFor();
@@ -61,6 +66,15 @@ try {
     await page.locator('#search').fill('');
     await page.getByRole('button',{name:'Needs review',exact:true}).click();assert.equal(await page.locator('#finding-list .finding-card').count(),1);
     await page.getByRole('button',{name:'Findings',exact:true}).click();
+    const byRule = page.locator('#rule-bars button').filter({hasText:'button-name'});
+    await byRule.click();
+    assert.equal(await byRule.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#finding-list .finding-card').count(), 1);
+    await page.locator('#search').fill('no matching locations');
+    assert.equal(await page.locator('#result-count').textContent(), '0 locations');
+    await page.locator('#clear-filters').click();
+    assert.equal(await page.locator('#finding-list .finding-card').count(), 2);
+    assert.equal(await byRule.getAttribute('aria-pressed'), 'false');
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const accessibility=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
     assert.deepEqual(accessibility.violations.map(finding=>({id:finding.id,impact:finding.impact,targets:finding.nodes.map(node=>node.target)})),[],`The ${name} viewer has no automated WCAG A/AA findings`);

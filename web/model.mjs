@@ -125,6 +125,13 @@ export function receiptSummary(receipt) {
     violations: uniqueRows(findings(receipt)).length, review: uniqueRows(findings(receipt, 'incomplete')).length,
     rules: new Set(findings(receipt).map(row => row.rule)).size};
 }
+// Count after page, impact and text filters. Each row denotes one location.
+export function ruleCounts(rows) {
+  const counts = new Map();
+  for (const {rule} of rows) counts.set(rule, (counts.get(rule) || 0) + 1);
+  return [...counts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
 export function findingsCSV(rows) {
   const cell = value => {
     let v = String(value ?? '');

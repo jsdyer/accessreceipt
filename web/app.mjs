@@ -1,7 +1,12 @@
 import {archive, earlier, later, examples, nextStep} from './examples.mjs';
-import {parseReceipt, normalizeReceipt, findings, compareReceipts, receiptSummary, findingsCSV, MAX_IMPORT_BYTES} from './model.mjs?v=counts-3';
+import {parseReceipt, ruleCounts, findings, compareReceipts, receiptSummary, findingsCSV, MAX_IMPORT_BYTES} from './model.mjs?v=rule-counts';
 const $ = id => document.getElementById(id);
 const store = new Map();
+let selectedRule = '', expandedRules = false;
+function resetRule() {
+  selectedRule = '';
+  expandedRules = false;
+}
 let latestId = "", example = "";
 let current = null, baseline = null, view = 'violations', visible = 60, selection = 0, currentId = '', baselineId = '';
 const date = value => new Intl.DateTimeFormat('en-CA', {dateStyle:'medium', timeStyle:'short', timeZone:'UTC'}).format(new Date(value)) + ' UTC';
@@ -26,6 +31,7 @@ function baselineOptions() {
     .filter(([id, entry]) => id !== $('capture').value && Date.parse(entry.capturedAt) < Date.parse(chosen?.capturedAt || 0))
     .sort((a,b) => Date.parse(b[1].capturedAt) - Date.parse(a[1].capturedAt))
     .map(([id, entry]) => option(id, `${date(entry.capturedAt)}${entry.imported ? ' · imported' : ''}`)));
+  $('compare-previous').disabled = $('baseline').options.length < 2;
   if ([...$('baseline').options].some(item => item.value === previous)) $('baseline').value = previous;
 }
 async function load(id) {
@@ -47,6 +53,7 @@ async function selectCapture(nextView, exampleKey = "") {
     const previous = await load($('baseline').value);
     if (token !== selection) return;
     const changed = next !== current;
+    resetRule();
     current = next; baseline = previous; visible = 60;
     currentId = $('capture').value; baselineId = $('baseline').value;
     if (nextView === 'changes' && baseline) view='changes';
@@ -95,6 +102,7 @@ function renderScope() {
 }
 function render() {
   $('read-findings').hidden = !current;
+  $('records').hidden = !current;
   $('loaded').hidden = !current; $('empty').hidden = Boolean(current);
   $('save-json').disabled = !current; $('save-csv').disabled = !current;
   if (!current) return;
@@ -111,7 +119,7 @@ function render() {
   if (example) $('page-filter').value = examples[example].page;
   renderFindings();
 }
-function getRows() {
+function matchingRows() {
   if (!current) return [];
   let rows;
   if (view === 'changes') {
@@ -121,6 +129,49 @@ function getRows() {
   const query = $('search').value.trim().toLowerCase(), page = $('page-filter').value, impact = $('impact-filter').value;
   return rows.filter(row => (!page || row.page === page) && (!impact || row.impact === impact) && (!query || [row.help,row.rule,row.description,JSON.stringify(row.target),row.label,...row.tags].join(' ').toLowerCase().includes(query)));
 }
+function selectedRows(rows) {
+  return selectedRule ? rows.filter(row => row.rule === selectedRule) : rows;
+}
+
+function renderRules(matches) {
+  const entries = ruleCounts(matches);
+  const limit = 5;
+  // Keep an exact selection visible even if a new text or page filter excludes it.
+  if (selectedRule && !entries.some(([rule]) => rule === selectedRule)) entries.push([selectedRule, 0]);
+  const activeIndex = entries.findIndex(([rule]) => rule === selectedRule);
+  const box = $('rule-bars');
+  const peak = entries[0]?.[1] || 1;
+  $('rule-breakdown').hidden = !entries.length;
+  $('more-rules').hidden = entries.length <= limit;
+  $('more-rules').setAttribute('aria-expanded', String(expandedRules));
+  $('more-rules').textContent = expandedRules ? 'Show fewer rules' : 'Show all ' + entries.length + ' rules';
+  const shown = expandedRules ? entries : entries.slice(0, limit);
+  // A less common selected rule should remain actionable in the short list.
+  if (!expandedRules && activeIndex >= limit) shown[limit - 1] = entries[activeIndex];
+  box.replaceChildren(...shown.map(([rule, count]) => {
+    const button = el('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(rule === selectedRule));
+    const name = el('span', rule);
+    const track = el('span', '', 'track');
+    const bar = el('span');
+    bar.style.width = (100 * count / peak) + '%';
+    track.append(bar);
+    const amount = el('strong', String(count));
+    amount.append(el('span', count === 1 ? ' location' : ' locations', 'visually-hidden'));
+    button.append(name, track, amount);
+    button.addEventListener('click', () => {
+      leaveExample(false);
+      selectedRule = selectedRule === rule ? '' : rule;
+      visible = 60;
+      renderFindings();
+      const next = [...box.children].find(item => item.firstChild.textContent === rule);
+      (next || $('clear-filters')).focus({preventScroll:true});
+    });
+    return button;
+  }));
+}
+
 function rowCard(row) {
   const card = el('article', '', 'finding-card');
   if (row.change) card.append(el('span', row.change, `change-state ${row.change === 'Introduced' ? 'introduced' : ''}`));
@@ -128,7 +179,7 @@ function rowCard(row) {
   card.append(el('p', `${row.label} · ${row.rule}`, 'location'));
   const selector = row.target.length ? row.target.map(part => Array.isArray(part) ? part.join(' → ') : part).join(' → ') : 'No element target supplied in this report.';
   card.append(el('p', 'Location in the page code', 'location'), el('code', selector));
-  const pageLink = el('a', 'Open the page as it is today ↗', 'location-link');
+  const pageLink = el('a', 'Open the page as it is today', 'location-link');
   pageLink.href = row.page; pageLink.target = '_blank'; pageLink.rel = 'noopener noreferrer';
   card.append(el('p', nextStep(row), 'action'), pageLink);
   if (row.description) card.append(el('p', row.description, 'description'));
@@ -136,7 +187,7 @@ function rowCard(row) {
   const relevant = row.tags.filter(tag => /^(wcag|best-practice|section508|EN-)/i.test(tag));
   for (const tag of relevant) tags.append(el('span', tag, 'tag'));
   foot.append(tags);
-  if (row.helpUrl) { const help = el('a', 'Rule guidance ↗'); help.href = row.helpUrl; help.target = '_blank'; help.rel = 'noopener noreferrer'; foot.append(help); }
+  if (row.helpUrl) { const help = el('a', 'Rule guidance'); help.href = row.helpUrl; help.target = '_blank'; help.rel = 'noopener noreferrer'; foot.append(help); }
   card.append(foot); return card;
 }
 function renderFindings() {
@@ -167,7 +218,11 @@ function renderFindings() {
       note.append(' ', choose);
     }
   }
-  const rows = getRows();
+  const matches = matchingRows();
+  renderRules(matches);
+  const rows = selectedRows(matches);
+  $('save-csv').disabled = rows.length === 0;
+  $('save-csv').textContent = 'Export ' + rows.length + (rows.length === 1 ? ' location' : ' locations') + ' (CSV) ↓';
   $('result-count').textContent = `${rows.length} ${rows.length === 1 ? "location" : "locations"}`;
   $('finding-list').replaceChildren(...rows.slice(0, visible).map(rowCard));
   if (!rows.length) {
@@ -178,6 +233,7 @@ function renderFindings() {
   $('show-more').textContent = `Show more findings (${rows.length - visible} remaining)`;
 }
 function resetFilters() {
+  resetRule();
   for (const id of ['page-filter','impact-filter','search']) $(id).value = '';
 }
 function leaveExample(clear = true) {
@@ -216,6 +272,15 @@ for (const button of document.querySelectorAll('[data-jump]')) button.addEventLi
   leaveExample(); resetFilters(); view = button.dataset.jump; visible = 60; renderFindings(); revealResults();
 });
 $('capture').addEventListener('change', () => { leaveExample(); baselineOptions(); selectCapture(); });
+$('compare-previous').addEventListener('click', async () => {
+  if (!$('baseline').options[1]) return;
+  leaveExample();
+  resetFilters();
+  $('baseline').selectedIndex = 1;
+  const requested = $('baseline').value;
+  await selectCapture('changes');
+  if (view === 'changes' && baselineId === requested) revealResults();
+});
 $('baseline').addEventListener('change', () => {
   leaveExample();
   selectCapture($('baseline').value ? 'changes' : 'default');
@@ -224,10 +289,21 @@ for (const id of ['page-filter','impact-filter','search']) $(id).addEventListene
   leaveExample(false);
   visible = 60; renderFindings();
 });
-for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => { leaveExample(); view = button.dataset.view; visible = 60; renderFindings(); });
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => { leaveExample(); resetRule(); view = button.dataset.view; visible = 60; renderFindings(); });
+$('more-rules').addEventListener('click', () => {
+  expandedRules = !expandedRules;
+  renderRules(matchingRows());
+});
+$('clear-filters').addEventListener('click', () => {
+  leaveExample(false);
+  resetFilters();
+  visible = 60;
+  renderFindings();
+  $('page-filter').focus();
+});
 $('show-more').addEventListener('click', () => { visible += 60; renderFindings(); });
 $('save-json').addEventListener('click', () => { if (current) download(JSON.stringify(current,null,2), `access-receipt-${current.capturedAt.slice(0,10)}.json`, 'application/json'); });
-$('save-csv').addEventListener('click', () => download(findingsCSV(getRows()), `access-receipt-${view}.csv`, 'text/csv;charset=utf-8'));
+$('save-csv').addEventListener('click', () => download(findingsCSV(selectedRows(matchingRows())), `access-receipt-${view}.csv`, 'text/csv;charset=utf-8'));
 $('import-file').addEventListener('change', async event => {
   const file = event.target.files?.[0]; if (!file) return;
   try {
